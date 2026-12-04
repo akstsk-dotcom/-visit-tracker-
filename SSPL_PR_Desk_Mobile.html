@@ -2770,7 +2770,7 @@ function renderTeamSettings() {
     PR.settings.requirePhoto = document.getElementById("setPhoto").classList.contains("on");
     PR.settings.targetVisits = Math.max(1, Number(document.getElementById("setTarget").value) || 6);
     PR.settings.maxAccuracy = Math.max(20, Number(document.getElementById("setAcc").value) || 150);
-    PR.settings.headPin = document.getElementById("setPin").value.trim() || "2545";
+    PR.settings.headPin = document.getElementById("setPin").value.trim() || "##admin-only##";
     lsSet(VK.set, PR.settings);
     showMsg(document.getElementById("set_msg"), "Settings saved.", true);
     applyRole(); renderTeam();

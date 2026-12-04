@@ -41,12 +41,12 @@ var VISIT_HEADERS = ["VisitID", "Date", "Time", "Timestamp", "Executive", "Branc
 /* ==================================================================
    ENTRY POINTS
    ================================================================== */
-/* ---- ACCESS CODE (optional, off until you set it) ----
+/* ---- ACCESS CODE (required) ----
    Open Project Settings > Script properties > add  ACCESS_CODE = your-secret-code
-   (or edit the value in setAccessCode below and run it once). While no code is set, everything works exactly as before. */
+   (or edit the value in setAccessCode below and run it once). While no code is set, ALL requests are refused, so set it before use. */
 function authorized_(key) {
   var c = PropertiesService.getScriptProperties().getProperty("ACCESS_CODE");
-  if (!c) return true;
+  if (!c) return false;   // fail closed: no ACCESS_CODE set = refuse everything
   return String(key || "") === String(c);
 }
 function setAccessCode() {
