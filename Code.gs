@@ -41,20 +41,58 @@ var VISIT_HEADERS = ["VisitID", "Date", "Time", "Timestamp", "Executive", "Branc
 /* ==================================================================
    ENTRY POINTS
    ================================================================== */
-/* ---- ACCESS CODE (required) ----
-   Open Project Settings > Script properties > add  ACCESS_CODE = your-secret-code
-   (or edit the value in setAccessCode below and run it once). While no code is set, ALL requests are refused, so set it before use. */
+/* ---- PER-PERSON LOGIN (required) ----
+   Each person logs in with their own name + password. Passwords are stored only as salted hashes in Script Properties (USERS).
+   Create people by editing the two values in addUser() and running it once per person, then clear the values again.
+   Until at least one user exists, ALL requests are refused. Sessions last 30 days (signed token, secret in TOKEN_SECRET). */
+var SESSION_DAYS = 30;
+function props_() { return PropertiesService.getScriptProperties(); }
+function secret_() {
+  var s = props_().getProperty("TOKEN_SECRET");
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props_().setProperty("TOKEN_SECRET", s); }
+  return s;
+}
+function hex_(bytes) { return bytes.map(function (x) { return ("0" + (x & 255).toString(16)).slice(-2); }).join(""); }
+function hash_(salt, pw) { return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ":" + pw, Utilities.Charset.UTF_8)); }
+function users_() { try { return JSON.parse(props_().getProperty("USERS") || "{}"); } catch (e) { return {}; } }
+function sign_(msg) { return hex_(Utilities.computeHmacSha256Signature(msg, secret_(), Utilities.Charset.UTF_8)); }
+function same_(a, b) { a = String(a); b = String(b); if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+
+function addUser() {
+  var name = "", password = "";   // <- type a person's name and a strong password (8+ chars), Run once, then clear both
+  if (!name || String(password).length < 8) throw new Error("Type a name and a password of at least 8 characters first.");
+  var u = users_(), salt = Utilities.getUuid();
+  u[name.toLowerCase().trim()] = { name: name.trim(), salt: salt, hash: hash_(salt, password) };
+  props_().setProperty("USERS", JSON.stringify(u));
+}
+function removeUser() {
+  var name = "";   // <- name to remove, then Run
+  var u = users_(); delete u[String(name).toLowerCase().trim()];
+  props_().setProperty("USERS", JSON.stringify(u));
+}
+function listUsers() { Logger.log(Object.keys(users_()).join(", ") || "(no users)"); }
+
+function login_(data) {
+  var id = String(data.user || "").toLowerCase().trim(), cache = CacheService.getScriptCache(), fk = "fail_" + id;
+  if (Number(cache.get(fk) || 0) >= 5) return jsonOut_({ ok: false, error: "Too many attempts. Try again in 15 minutes." });
+  var u = users_()[id];
+  if (!u || !same_(u.hash, hash_(u.salt, String(data.pass || "")))) {
+    cache.put(fk, String(Number(cache.get(fk) || 0) + 1), 900);
+    return jsonOut_({ ok: false, error: "Wrong name or password." });
+  }
+  cache.remove(fk);
+  var exp = Date.now() + SESSION_DAYS * 86400000, body = Utilities.base64EncodeWebSafe(id) + "." + exp;
+  return jsonOut_({ ok: true, name: u.name, token: body + "." + sign_(body) });
+}
 function authorized_(key) {
-  var c = PropertiesService.getScriptProperties().getProperty("ACCESS_CODE");
-  if (!c) return false;   // fail closed: no ACCESS_CODE set = refuse everything
-  return String(key || "") === String(c);
+  var p = String(key || "").split(".");
+  if (p.length !== 3) return false;
+  var body = p[0] + "." + p[1];
+  if (!same_(p[2], sign_(body))) return false;
+  if (Number(p[1]) < Date.now()) return false;
+  var id = Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString();
+  return !!users_()[id];   // removing a user kills their session
 }
-function setAccessCode() {
-  var code = "CHANGE-ME";   // <- type your team code here, then Run
-  if (code === "CHANGE-ME") throw new Error("Edit the code first.");
-  PropertiesService.getScriptProperties().setProperty("ACCESS_CODE", code);
-}
-function clearAccessCode() { PropertiesService.getScriptProperties().deleteProperty("ACCESS_CODE"); }
 
 function doGet(e) {
   try {
@@ -72,6 +110,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
+    if (data.type === "login") return login_(data);
     if (!authorized_(data.key)) return jsonOut_({ ok: false, error: "unauthorized" });
     delete data.key;
     switch (data.type) {
