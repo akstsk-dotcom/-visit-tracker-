@@ -4328,5 +4328,86 @@ body:not(.xmas) #santaFab{display:none!important}
 }
 </style>
 
+<style id="aurora-css">
+#xLights{display:none!important}
+.hero{isolation:isolate}
+#aur{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;border-radius:inherit}
+#aur .ar{position:absolute;left:-20%;width:140%;height:90px;filter:blur(26px);opacity:.55;mix-blend-mode:screen;animation:aurm 9s ease-in-out infinite alternate}
+#aur .a1{top:-10px;background:linear-gradient(90deg,transparent,#19e6a3,#3aa0ff,transparent)}
+#aur .a2{top:20px;height:70px;background:linear-gradient(90deg,transparent,#b05cff,#19e6a3,transparent);animation-duration:12s;animation-delay:-4s;opacity:.4}
+#aur .a3{top:50px;height:60px;background:linear-gradient(90deg,transparent,#ff6fb5,#ffd24d,transparent);animation-duration:15s;animation-delay:-8s;opacity:.28}
+@keyframes aurm{0%{transform:translateX(-8%) skewX(-8deg)}100%{transform:translateX(8%) skewX(8deg) scaleY(1.25)}}
+#aur .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.8);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+#aur .sh{position:absolute;top:10px;left:-60px;width:70px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);opacity:0;animation:shoot 9s linear infinite;animation-delay:2s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}3%{opacity:1}12%{opacity:0;transform:translate(520px,170px) rotate(18deg)}100%{opacity:0}}
+.lant{position:absolute;top:0;z-index:4;width:34px;margin-left:-17px;text-align:center;transform-origin:50% 0;animation:lsw 3.4s ease-in-out infinite;cursor:pointer;-webkit-user-select:none;user-select:none}
+.lant:before{content:"";display:block;width:1.5px;margin:0 auto;background:rgba(255,255,255,.55);height:var(--h)}
+.lant span{display:block;font-size:24px;line-height:1;filter:drop-shadow(0 0 9px var(--g)) drop-shadow(0 0 3px var(--g));animation:lg 2.2s ease-in-out infinite}
+@keyframes lsw{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+@keyframes lg{0%,100%{filter:drop-shadow(0 0 4px var(--g))}50%{filter:drop-shadow(0 0 14px var(--g)) drop-shadow(0 0 5px #fff)}}
+.lant.pop span{animation:lpop .6s ease-out}
+@keyframes lpop{40%{transform:scale(1.6) rotate(20deg)}100%{transform:scale(1)}}
+@media(max-width:620px){.lant{display:none}}
+@media (prefers-reduced-motion:reduce){#aur .ar,#aur .st,#aur .sh,.lant,.lant span{animation:none!important}}
+@media print{#aur,.lant{display:none!important}}
+body:not(.xmas) #aur,body:not(.xmas) .lant{display:none!important}
+.today-card b,.today-card span b{color:var(--ink)!important}
+body[data-theme=dark] .today-card b{color:#fff!important}
+</style>
+<script id="aurora-js">
+(function(){
+  var hero=document.querySelector('.hero');if(!hero||document.getElementById('aur'))return;
+  var a=document.createElement('div');a.id='aur';a.className='noprint';
+  var h='<i class="ar a1"></i><i class="ar a2"></i><i class="ar a3"></i><i class="sh"></i>';
+  for(var i=0;i<26;i++)h+='<i class="st" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*80).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s;animation-duration:'+(2+Math.random()*3).toFixed(1)+'s"></i>';
+  a.innerHTML=h;hero.insertBefore(a,hero.firstChild);
+  var L=[['16%','❄️','#9fdcff','Make today a snowy success!',34],['27%','⭐','#ffd24d','Every visit is a star!',58],['73%','🔔','#ffd24d','Ring in a great order today!',50],['84%','🎁','#ff7b7b','A gift is waiting at the next visit!',30]];
+  L.forEach(function(x){var d=document.createElement('div');d.className='lant noprint';d.style.left=x[0];d.style.setProperty('--h',x[4]+'px');d.style.setProperty('--g',x[2]);d.innerHTML='<span>'+x[1]+'</span>';
+    d.addEventListener('click',function(e){e.stopPropagation();d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');try{if(window.say)window.say(x[3])}catch(z){}
+      var r=d.getBoundingClientRect();for(var k=0;k<10;k++){var c=document.createElement('i');c.style.cssText='position:fixed;z-index:90;pointer-events:none;width:6px;height:6px;border-radius:50%;background:'+x[2]+';box-shadow:0 0 8px '+x[2]+';left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height*.8)+'px;transition:all .8s ease-out;opacity:1';document.body.appendChild(c);(function(c){requestAnimationFrame(function(){c.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*-90-10)+'px) scale(.2)';c.style.opacity='0'});setTimeout(function(){c.remove()},900)})(c)}});
+    hero.appendChild(d)});
+})();
+</script>
+
+<style id="gm-css">
+#giftMeter{display:none;margin:12px auto 0;max-width:420px;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:0 8px 22px -12px rgba(11,37,69,.3)}
+.app[data-view=home] #giftMeter.show{display:flex}
+#giftMeter .ring{--p:0;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#C9A227 calc(var(--p)*1%),rgba(128,138,156,.25) 0);position:relative}
+#giftMeter .ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+#giftMeter .ring span{position:relative;font-size:28px;transition:transform .3s}
+#giftMeter.done .ring{background:conic-gradient(#C9A227,#ff7b7b,#C9A227);animation:gmspin 3s linear infinite}
+#giftMeter.done .ring span{animation:gmb .9s ease-in-out infinite}
+@keyframes gmspin{to{filter:hue-rotate(360deg)}}
+@keyframes gmb{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg) scale(1.12)}}
+#giftMeter .t{font:800 14px Manrope,system-ui,sans-serif;color:var(--ink)}
+#giftMeter .s{font:600 12px Manrope,system-ui,sans-serif;color:var(--sub);margin-top:2px}
+#giftMeter .bar{height:6px;border-radius:6px;background:rgba(128,138,156,.25);margin-top:7px;overflow:hidden}
+#giftMeter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A227,#ff7b7b);border-radius:6px;transition:width .6s}
+@media print{#giftMeter{display:none!important}}
+</style>
+<script id="gm-js">
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function day(){return new Date().toISOString().slice(0,10)}
+  function me(){try{return (window.__PRUSER&&window.__PRUSER.name)||''}catch(e){return ''}}
+  function conf(){try{var r=$('giftMeter').getBoundingClientRect(),C=['#ef3b3b','#f2c230','#2fbf71','#3b8bef','#c026d3'];for(var i=0;i<40;i++){var c=document.createElement('i');c.className='cf';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+20)+'px';c.style.background=C[i%5];c.style.setProperty('--dx',(Math.random()*400-200)+'px');c.style.setProperty('--dy',(Math.random()*-260-20)+'px');c.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(c);setTimeout(function(e){e.remove()},1000,c)}}catch(e){}}
+  function tick(){
+    var home=$('iosHome'),u=window.__PRUSER;if(!home||!u||u.role==='admin')return;
+    var g=$('giftMeter');if(!g){g=document.createElement('div');g.id='giftMeter';g.className='noprint';g.innerHTML='<div class="ring"><span>🎁</span></div><div style="flex:1"><div class="t"></div><div class="s"></div><div class="bar"><i></i></div></div>';var tc=$('todayCard');if(tc&&tc.parentNode===home)tc.insertAdjacentElement('afterend',g);else home.appendChild(g)}
+    var target=u.role==='marketing'?6:5,n=0;
+    try{var m=me().toLowerCase().trim();n=(PR.visits||[]).filter(function(v){return v.date===day()&&String(v.exec||'').toLowerCase().trim()===m&&['Day Start','Return to SR','Day End'].indexOf(v.type)<0}).length}catch(e){}
+    var done=n>=target,p=Math.min(100,Math.round(n/target*100));
+    g.classList.add('show');g.classList.toggle('done',done);g.querySelector('.ring').style.setProperty('--p',p);
+    g.querySelector('.t').textContent=done?'🎉 Gift unwrapped! '+n+' visits today':'Daily Gift Meter · '+n+' of '+target+' visits';
+    g.querySelector('.s').textContent=done?'Great day! You are on the Nice List ⭐':(target-n)+' more visit'+(target-n>1?'s':'')+' to unwrap today’s gift';
+    g.querySelector('.bar i').style.width=p+'%';
+    if(done){var k='sspl_gm_'+day()+'_'+m2();var seen='';try{seen=localStorage.getItem(k)||''}catch(e){}if(!seen){try{localStorage.setItem(k,'1')}catch(e){}conf();try{window.say&&window.say('You unwrapped today’s gift! 🎁🎉')}catch(e){}}}
+  }
+  function m2(){return me().toLowerCase().replace(/\s+/g,'')}
+  setInterval(tick,2500);setTimeout(tick,1800);
+})();
+</script>
+
 </body>
 </html>
