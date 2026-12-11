@@ -4402,5 +4402,30 @@ body[data-theme=dark] .today-card b{color:#fff!important}
 })();
 </script>
 
+<style id="dark-fix">
+body[data-theme=dark] .btn-refresh,body[data-theme=dark] .btn-refresh.btn-wa,body[data-theme=dark] .val,body[data-theme=dark] .report-title,body[data-theme=dark] .link-btn,body[data-theme=dark] .req-star+*{color:#EAF0FA!important}
+body[data-theme=dark] .btn-refresh{border-color:#3A4B66!important}
+body[data-theme=dark] .req-star{color:#ff8a7a!important}
+body[data-theme=dark] .link-btn{color:#F2C94C!important}
+body[data-theme=dark] #setPull.btn-cancel{background:#1c2a40!important;color:#EAF0FA!important}
+body[data-theme=dark] #xToggle{color:#F2C94C}
+</style>
+<script id="dark-sweep">
+(function(){
+  /* dark theme safety net: any text still in the dark brand navy becomes light */
+  function sweep(){
+    var dark=document.body.getAttribute('data-theme')==='dark';
+    document.querySelectorAll('[data-dkfix]').forEach(function(e){if(!dark){e.style.removeProperty('color');e.removeAttribute('data-dkfix')}});
+    if(!dark)return;
+    document.querySelectorAll('.app *, #sb *').forEach(function(e){
+      if(e.closest('.hero,#sb,#dayRep,.logo-slot,svg,img,canvas'))return;
+      if(!e.childNodes||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;
+      var c=getComputedStyle(e).color;
+      if(c==='rgb(11, 37, 69)'||c==='rgb(20, 47, 92)'||c==='rgb(27, 58, 92)'||c==='rgb(22, 35, 58)'){e.style.setProperty('color','#EAF0FA','important');e.setAttribute('data-dkfix','1')}
+    })}
+  setInterval(sweep,1200);
+})();
+</script>
+
 </body>
 </html>
