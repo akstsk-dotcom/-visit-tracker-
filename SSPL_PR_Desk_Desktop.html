@@ -4435,5 +4435,19 @@ body[data-theme=dark] #xToggle{color:#F2C94C}
 })();
 </script>
 
+<script id="names-js">
+/* one clean name per person: merges "Sweety" / "Sweety Agarwal", "ANKIT" / "Ankit sharma"; team always listed */
+(function(){
+  var ROSTER=['Vanessa C','Basu Dev Chetri','Sweety Agarwal','Deepak Mundra'];
+  var MAP={'ankit':'Ankit Sharma','ankit sharma':'Ankit Sharma'};
+  ROSTER.forEach(function(n){var l=n.toLowerCase();MAP[l]=n;MAP[l.split(' ')[0]]=n});
+  function norm(x){var k=String(x||'').toLowerCase().replace(/\s+/g,' ').trim();return MAP[k]||x}
+  function fix(){try{(PR.visits||[]).forEach(function(v){if(v&&v.exec){var n=norm(v.exec);if(n!==v.exec)v.exec=n}})}catch(e){}}
+  window.execNames=function(){fix();var s={};ROSTER.forEach(function(n){s[n]=1});(PR.visits||[]).forEach(function(v){if(v.exec)s[v.exec]=1});return Object.keys(s).sort()};
+  var op=window.pullVisits;if(typeof op==='function'){window.pullVisits=function(){var r=op.apply(this,arguments);return Promise.resolve(r).then(function(x){fix();return x})}}
+  setInterval(fix,1000);
+})();
+</script>
+
 </body>
 </html>
