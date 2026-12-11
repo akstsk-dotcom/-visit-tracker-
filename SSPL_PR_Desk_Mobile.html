@@ -4008,8 +4008,8 @@ body.is-admin .sb-login{display:none}
 
 <style id="roles-css">
 .sb-rep,.sb-repsec{display:none}
-body.role-marketing .sb-rep,body.role-admin .sb-rep{display:flex}
-body.role-marketing .sb-repsec,body.role-admin .sb-repsec{display:block}
+body.role-pr .sb-rep,body.role-marketing .sb-rep,body.role-admin .sb-rep{display:flex}
+body.role-pr .sb-repsec,body.role-marketing .sb-repsec,body.role-admin .sb-repsec{display:block}
 body.role-marketing .sb-rw{display:none!important}
 body.role-pr .sb-login,body.role-marketing .sb-login,body.role-admin .sb-login{display:none!important}
 body.role-pr #switchUserBtn,body.role-marketing #switchUserBtn,body.role-admin #switchUserBtn{display:none!important}
@@ -4077,7 +4077,7 @@ body.role-marketing #newPartyRow{display:none!important}
       var rb='<button data-rep="1"><i>&#128202;</i>Day Report</button>';
       if(r==='marketing')q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button>'+rb;
       else if(r==='admin')q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button><button data-k="scheme" data-t="bill"><i>&#129534;</i>Log Bill</button>'+rb;
-      q.style.gridTemplateColumns=r==='marketing'?'repeat(2,1fr)':'repeat(3,1fr)'}
+      if(r==='pr'&&!q.querySelector('[data-rep]'))q.insertAdjacentHTML('beforeend',rb);q.style.gridTemplateColumns=(r==='marketing'||r==='pr')?'repeat(2,1fr)':'repeat(3,1fr)'}
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qa button[data-rep]');if(b)openRep()});
   /* lock the name field in the first-run screen */
@@ -4085,13 +4085,16 @@ body.role-marketing #newPartyRow{display:none!important}
   /* ---------- day report ---------- */
   function evt(v){try{return typeof isEvt==='function'?isEvt(v):['Day Start','Return to SR','Day End'].indexOf(v.type)>-1}catch(e){return false}}
   function rowsFor(date,ex){return (PR.visits||[]).filter(function(v){return v.date===date&&!evt(v)&&(ex==='All'||same(v.exec,ex))}).sort(function(a,b){return String(a.time).localeCompare(String(b.time))})}
+  function dayKm(date,ex){var t=0;try{(PR.visits||[]).forEach(function(v){if(v.date===date&&(ex==='All'||same(v.exec,ex))){var k=typeof legKm==='function'?legKm(v):Number(v.km)||0;if(k>0)t+=k}})}catch(e){}return t}
+  function vKm(v){try{var k=typeof legKm==='function'?legKm(v):Number(v.km)||0;return k>0?k:0}catch(e){return 0}}
+  function fk(k){return k<1?Math.round(k*1000)+' m':k.toFixed(1)+' km'}
   function grp(list){var g={};list.forEach(function(v){(g[v.exec||'?']=g[v.exec||'?']||[]).push(v)});return g}
   function count(list,k){var c={};list.forEach(function(v){var x=v[k];if(x)c[x]=(c[x]||0)+1});return Object.keys(c).sort(function(a,b){return c[b]-c[a]}).map(function(x){return x+' ('+c[x]+')'}).join(', ')||'-'}
   function dlabel(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})}catch(e){return d}}
   function textFor(date,ex){var L=rowsFor(date,ex),g=grp(L),out=[];
     var names=Object.keys(g);if(!names.length)return 'Day Report - '+dlabel(date)+'\nNo visits logged.';
-    names.forEach(function(n){var A=g[n];out.push('*Day Report - '+n+'*','Date: '+dlabel(date),'Visits: '+A.length+' | Areas: '+count(A,'locality'),'Purpose: '+count(A,'purpose'),'');
-      A.forEach(function(v,i){out.push((i+1)+') '+(v.time||'')+' - '+(v.party||'')+(v.firm?' ('+v.firm+')':'')+' | '+(v.type||'')+' | '+(v.purpose||'')+' | '+(v.outcome||'')+' | '+(v.locality||v.address||'')+(v.notes?' | '+v.notes:''))});out.push('')});
+    names.forEach(function(n){var A=g[n];out.push('*Day Report - '+n+'*','Date: '+dlabel(date),'Visits: '+A.length+' | KM travelled: '+fk(dayKm(date,n))+' | Areas: '+count(A,'locality'),'Purpose: '+count(A,'purpose'),'');
+      A.forEach(function(v,i){out.push((i+1)+') '+(v.time||'')+' - '+(v.party||'')+(v.firm?' ('+v.firm+')':'')+' | '+(v.type||'')+' | '+(v.purpose||'')+' | '+(v.outcome||'')+' | '+(v.locality||v.address||'')+(vKm(v)?' | '+fk(vKm(v)):'')+(v.notes?' | '+v.notes:''))});out.push('')});
     return out.join('\n').trim()}
   var ov=null;
   function openRep(){
@@ -4107,10 +4110,10 @@ body.role-marketing #newPartyRow{display:none!important}
       sel.innerHTML='<option value="All">All executives</option>'+Object.keys(names).sort().map(function(n){return '<option>'+esc2(n)+'</option>'}).join('');if(cur)sel.value=cur}
     function draw(){var d=$('drDate').value||todayStr(),ex=exSel(),L=rowsFor(d,ex),g=grp(L),areas={};L.forEach(function(v){if(v.locality)areas[v.locality]=1});
       $('drSub').textContent=dlabel(d)+' · '+(adm?(ex==='All'?'All executives':ex):me);
-      var h='<div class="dr-kpi"><div><b>'+L.length+'</b>Visits</div><div><b>'+Object.keys(areas).length+'</b>Areas</div><div><b>'+Object.keys(g).length+'</b>People</div></div>';
+      var h='<div class="dr-kpi"><div><b>'+L.length+'</b>Visits</div><div><b>'+Object.keys(areas).length+'</b>Areas</div><div><b>'+Object.keys(g).length+'</b>People</div><div><b>'+dayKm(d,ex).toFixed(1)+'</b>KM</div></div>';
       if(!L.length)h+='<div class="dr-v">No visits logged for this day.</div>';
-      Object.keys(g).forEach(function(n){h+='<div class="dr-g">'+esc2(n)+' &middot; '+g[n].length+' visit'+(g[n].length>1?'s':'')+'</div><div class="dr-v"><small>Areas: '+esc2(count(g[n],'locality'))+'<br>Purpose: '+esc2(count(g[n],'purpose'))+'</small></div>';
-        g[n].forEach(function(v){h+='<div class="dr-v"><b>'+esc2(v.time)+' &middot; '+esc2(v.party)+'</b>'+(v.firm?' <small>('+esc2(v.firm)+')</small>':'')+'<br><small>'+esc2(v.type)+' &middot; '+esc2(v.purpose)+' &middot; '+esc2(v.outcome)+'</small><br><small>&#128205; '+esc2(v.locality||v.address||'')+'</small>'+(v.notes?'<br>'+esc2(v.notes):'')+'</div>'})});
+      Object.keys(g).forEach(function(n){h+='<div class="dr-g">'+esc2(n)+' &middot; '+g[n].length+' visit'+(g[n].length>1?'s':'')+' &middot; '+fk(dayKm(d,n))+'</div><div class="dr-v"><small>Areas: '+esc2(count(g[n],'locality'))+'<br>Purpose: '+esc2(count(g[n],'purpose'))+'</small></div>';
+        g[n].forEach(function(v){h+='<div class="dr-v"><b>'+esc2(v.time)+' &middot; '+esc2(v.party)+'</b>'+(v.firm?' <small>('+esc2(v.firm)+')</small>':'')+'<br><small>'+esc2(v.type)+' &middot; '+esc2(v.purpose)+' &middot; '+esc2(v.outcome)+'</small><br><small>&#128205; '+esc2(v.locality||v.address||'')+(vKm(v)?' &middot; '+fk(vKm(v))+' from previous point':'')+'</small>'+(v.notes?'<br>'+esc2(v.notes):'')+'</div>'})});
       $('drBody').innerHTML=h}
     $('drDate').onchange=draw;if(adm)$('drEx').onchange=draw;
     fillEx();draw();
@@ -4118,8 +4121,8 @@ body.role-marketing #newPartyRow{display:none!important}
     $('drWa').onclick=function(){var t=textFor($('drDate').value,exSel());window.open('https://wa.me/'+(adm?'':'919706003340')+'?text='+encodeURIComponent(t),'_blank')};
     $('drCp').onclick=function(){var t=textFor($('drDate').value,exSel());try{navigator.clipboard.writeText(t);$('drCp').textContent='Copied ✓'}catch(e){prompt('Copy',t)}};
     $('drPdf').onclick=function(){try{var J=window.jspdf.jsPDF,d=new J(),dt=$('drDate').value,ex=exSel(),L=rowsFor(dt,ex);
-      d.setFontSize(15);d.text('Sani Steels Pvt Ltd - Day Report',14,16);d.setFontSize(10);d.text(dlabel(dt)+'  |  '+(ex==='All'?'All executives':ex)+'  |  Visits: '+L.length,14,23);
-      d.autoTable({startY:28,head:[['Exec','Time','Party','Type','Purpose','Outcome','Area','Notes']],body:L.map(function(v){return[v.exec,v.time,(v.party||'')+(v.firm?' ('+v.firm+')':''),v.type,v.purpose,v.outcome,v.locality||'',v.notes||'']}),styles:{fontSize:7.5},headStyles:{fillColor:[11,37,69]}});
+      d.setFontSize(15);d.text('Sani Steels Pvt Ltd - Day Report',14,16);d.setFontSize(10);d.text(dlabel(dt)+'  |  '+(ex==='All'?'All executives':ex)+'  |  Visits: '+L.length+'  |  KM: '+dayKm(dt,ex).toFixed(1),14,23);
+      d.autoTable({startY:28,head:[['Exec','Time','Party','Type','Purpose','Outcome','Area','KM','Notes']],body:L.map(function(v){return[v.exec,v.time,(v.party||'')+(v.firm?' ('+v.firm+')':''),v.type,v.purpose,v.outcome,v.locality||'',vKm(v)?vKm(v).toFixed(1):'',v.notes||'']}),styles:{fontSize:7.5},headStyles:{fillColor:[11,37,69]}});
       d.setFontSize(8);d.text('App designed by Ankit',14,d.internal.pageSize.height-8);d.save('Day_Report_'+(ex==='All'?'All':ex.replace(/\s+/g,'_'))+'_'+dt+'.pdf')}catch(e){alert('PDF library not loaded (needs internet). Use WhatsApp or Copy.')}};
   }
   window.openDayReport=openRep;
