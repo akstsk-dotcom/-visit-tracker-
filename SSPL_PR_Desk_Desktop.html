@@ -4019,7 +4019,7 @@ body.is-admin .sb-login{display:none}
 .sb-rep,.sb-repsec{display:none}
 body.role-pr .sb-rep,body.role-marketing .sb-rep,body.role-admin .sb-rep{display:flex}
 body.role-pr .sb-repsec,body.role-marketing .sb-repsec,body.role-admin .sb-repsec{display:block}
-body.role-marketing .sb-rw{display:none!important}
+body.role-marketing .sb-rw,body.role-admin .sb-rw{display:none!important}
 body.role-pr .sb-login,body.role-marketing .sb-login,body.role-admin .sb-login{display:none!important}
 body.role-pr #switchUserBtn,body.role-marketing #switchUserBtn,body.role-admin #switchUserBtn{display:none!important}
 body.role-marketing #newPartyRow{display:none!important}
@@ -4085,8 +4085,8 @@ body.role-marketing #newPartyRow{display:none!important}
     var q=document.querySelector('.qa');if(q){
       var rb='<button data-rep="1"><i>&#128202;</i>Day Report</button>';
       if(r==='marketing')q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button>'+rb;
-      else if(r==='admin')q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button><button data-k="scheme" data-t="bill"><i>&#129534;</i>Log Bill</button>'+rb;
-      if(r==='pr'&&!q.querySelector('[data-rep]'))q.insertAdjacentHTML('beforeend',rb);q.style.gridTemplateColumns=(r==='marketing'||r==='pr')?'repeat(2,1fr)':'repeat(3,1fr)'}
+      else if(r==='admin')q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button>'+rb;
+      if(r==='pr'&&!q.querySelector('[data-rep]'))q.insertAdjacentHTML('beforeend',rb);q.style.gridTemplateColumns=(r==='marketing'||r==='pr'||r==='admin')?'repeat(2,1fr)':'repeat(3,1fr)'}
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qa button[data-rep]');if(b)openRep()});
   /* lock the name field in the first-run screen */
