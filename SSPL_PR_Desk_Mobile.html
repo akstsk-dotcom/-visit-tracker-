@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script id="auto-view">(function(){try{var q=location.search;if(/[?&]view=(mobile|desktop)/.test(q))return;var fine=matchMedia("(pointer:fine)").matches,w=Math.max(screen.width||0,innerWidth||0),iw=innerWidth;if(fine&&iw>=900){var u=location.href.replace(/SSPL_PR_Desk_(Mobile|Desktop)\.html/,"SSPL_PR_Desk_Desktop.html");if(u!==location.href)location.replace(u)}}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SSPL PR Desk (Mobile) — Schemes & Daily Visit Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3804,6 +3806,109 @@ function openPartyPicker() {
     h.style.display='flex';
   });
   document.getElementById('pwaOk').onclick=function(){h.style.display='none'};
+})();
+</script>
+
+<style id="santa-css">
+html[data-th=emerald]{--navy:#052e22;--navy2:#065f46;--navy3:#0f766e;--gold:#f5b942;--gold2:#fcd98a}
+html[data-th=sunset]{--navy:#431407;--navy2:#9a3412;--navy3:#c2410c;--gold:#fcd34d;--gold2:#fde68a}
+html[data-th=charcoal]{--navy:#0b0f19;--navy2:#1f2937;--navy3:#374151;--gold:#C9A227;--gold2:#E4C868}
+html[data-th=ocean]{--navy:#042f3e;--navy2:#0e7490;--navy3:#0891b2;--gold:#fbbf24;--gold2:#fde68a}
+html[data-th=plum]{--navy:#2e1065;--navy2:#6d28d9;--navy3:#a21caf;--gold:#fbbf24;--gold2:#fde68a}
+.sw{display:flex;gap:7px;align-items:center;justify-content:center;margin:12px 0 2px}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.35);cursor:pointer;padding:0}
+.sw button.on{box-shadow:0 0 0 2.5px var(--gold2)}
+.sw small{font-size:11px;color:#cfd8e6;font-weight:700;margin-right:2px;letter-spacing:.5px}
+@media print{.noprint,#snowCv,#xLights,#santaWrap,#sleigh,#xToggle{display:none!important}}
+#snowCv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#xToggle{border:1px solid var(--line);background:var(--card);border-radius:50%;width:34px;height:34px;font-size:16px;box-shadow:0 3px 10px -4px rgba(11,37,69,.25);margin-left:8px}
+.top-bar{gap:6px}
+body:not(.xmas) #snowCv,body:not(.xmas) #xLights,body:not(.xmas) #santaWrap,body:not(.xmas) #sleigh,body:not(.xmas) .xcount{display:none!important}
+#xLights{position:absolute;left:0;right:0;bottom:-7px;height:16px;display:flex;justify-content:space-around;pointer-events:none;z-index:3}
+#xLights i{width:9px;height:12px;border-radius:50% 50% 55% 55%;position:relative;animation:xb 1.6s infinite ease-in-out}
+#xLights i:before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:4px;background:#556;border-radius:1px}
+#xLights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
+#xLights i:nth-child(4n+2){background:#ffd24d;box-shadow:0 0 8px #ffd24d;animation-delay:.4s}
+#xLights i:nth-child(4n+3){background:#4dff88;box-shadow:0 0 8px #4dff88;animation-delay:.8s}
+#xLights i:nth-child(4n){background:#4db8ff;box-shadow:0 0 8px #4db8ff;animation-delay:1.2s}
+@keyframes xb{0%,100%{opacity:1}50%{opacity:.35}}
+.hero{position:relative}
+.xcount{margin-top:6px!important;font-weight:700;color:var(--gold)!important}
+.today-card{display:none;gap:10px;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px;box-shadow:0 6px 18px -10px rgba(11,37,69,.25);font-size:13px;color:var(--ink)}
+.app[data-view=home] .today-card.show{display:flex}
+.today-card b{font-size:18px;color:var(--navy)}
+.today-card .dot{width:8px;height:8px;border-radius:50%;background:#16824F}
+.today-card .dot.off{background:#d99a1c}
+#santaWrap{display:none;position:relative;margin-top:4px;text-align:center}
+.app[data-view=home] ~ #santaWrap,body.xmas .app[data-view=home] #santaWrap{display:block}
+#santa{width:74px;height:84px;cursor:pointer;animation:sbob 2.4s infinite ease-in-out;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+@keyframes sbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+#santaBub{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) scale(.8);background:#fff;color:#16233A;border-radius:14px;padding:8px 12px;font-size:12.5px;font-weight:700;width:max-content;max-width:230px;box-shadow:0 8px 22px -8px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s}
+#santaBub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+#santaBub.show{opacity:1;transform:translateX(-50%) scale(1)}
+#sleigh{position:fixed;top:92px;left:-180px;font-size:26px;white-space:nowrap;pointer-events:none;z-index:40;display:none}
+.app[data-view=home] ~ #sleigh.go{display:block;animation:fly 9s linear forwards}
+@keyframes fly{to{left:110vw;top:70px}}
+@media (prefers-reduced-motion:reduce){#santa,#xLights i,#sleigh{animation:none!important}}
+</style>
+<script id="santa-js">
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  /* ---- theme picker ---- */
+  var THS=[['royal','linear-gradient(135deg,#0B2545,#333186)'],['emerald','linear-gradient(135deg,#052e22,#10b981)'],['sunset','linear-gradient(135deg,#431407,#F7911C)'],['charcoal','linear-gradient(135deg,#0b0f19,#6b7280)'],['ocean','linear-gradient(135deg,#042f3e,#22d3ee)'],['plum','linear-gradient(135deg,#2e1065,#c026d3)']];
+  function setTh(t){document.documentElement.setAttribute('data-th',t);document.querySelectorAll('#sw button').forEach(function(b){b.className=b.dataset.t==t?'on':''});try{localStorage.setItem('sspl_th',t)}catch(e){}}
+  var hero=document.querySelector('.hero');
+  if(hero){var sw=document.createElement('div');sw.className='sw noprint';sw.id='sw';
+    sw.innerHTML='<small>Theme</small>'+THS.map(function(t){return '<button data-t="'+t[0]+'" title="'+t[0]+'" style="background:'+t[1]+'"></button>'}).join('');
+    var hi=hero.querySelector('.hero-inner');hi?hi.insertAdjacentElement('afterend',sw):hero.appendChild(sw);
+    sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTh(b.dataset.t)});
+    var th='royal';try{th=localStorage.getItem('sspl_th')||'royal'}catch(e){}setTh(THS.some(function(t){return t[0]==th})?th:'royal');}
+  /* ---- festive mode ---- */
+  var now=new Date(),m=now.getMonth(),d=now.getDate();
+  var season=(m===11)||(m===0&&d<=2);
+  var pref=null;try{pref=localStorage.getItem('sspl_xmas')}catch(e){}
+  var on=pref===null?season:pref==='1';
+  function setX(v){on=v;document.body.classList.toggle('xmas',v);try{localStorage.setItem('sspl_xmas',v?'1':'0')}catch(e){}if(v)startSnow();else stopSnow()}
+  var tb=document.querySelector('.top-bar');
+  if(tb){var xb=document.createElement('button');xb.id='xToggle';xb.className='noprint';xb.title='Christmas mode';xb.innerHTML='&#127877;';xb.onclick=function(){setX(!on);say(on?'Ho ho ho! Christmas mode is ON 🎄':'Santa is taking a nap 😴')};tb.appendChild(xb)}
+  if(hero){var lt=document.createElement('div');lt.id='xLights';lt.className='noprint';var s='';for(var i=0;i<22;i++)s+='<i></i>';lt.innerHTML=s;hero.appendChild(lt)}
+  /* countdown line */
+  var gp=$('iosDate');
+  if(gp){var c=document.createElement('p');c.className='xcount';gp.insertAdjacentElement('afterend',c);
+    var xm=new Date(now.getFullYear(),11,25),dd=Math.ceil((xm-new Date(now.getFullYear(),m,d))/864e5);
+    c.textContent=dd>0?'🎄 '+dd+' day'+(dd>1?'s':'')+' to Christmas':dd===0?'🎅 Merry Christmas!':'✨ Happy New Year!'}
+  /* today glance + Santa on home */
+  var home=$('iosHome');
+  if(home){
+    var tc=document.createElement('div');tc.className='today-card';tc.id='todayCard';home.appendChild(tc);
+    var sc=document.createElement('div');sc.id='santaWrap';sc.className='noprint';
+    sc.innerHTML='<div id="santaBub"></div><svg id="santa" viewBox="0 0 74 84" aria-label="Santa"><ellipse cx="37" cy="80" rx="22" ry="3.5" fill="rgba(0,0,0,.15)"/><rect x="16" y="46" width="42" height="32" rx="14" fill="#d62828"/><rect x="16" y="62" width="42" height="6" fill="#222"/><rect x="33" y="61" width="8" height="8" rx="1.5" fill="#f2c230"/><circle cx="37" cy="34" r="19" fill="#ffd9b3"/><path d="M18 36c2 22 36 22 38 0 0 6-6 10-12 11-4 1-10 1-14 0-6-1-11-5-12-11z" fill="#fff"/><circle cx="37" cy="36" r="3.2" fill="#f0a98a"/><circle cx="30" cy="30" r="2" fill="#222"/><circle cx="44" cy="30" r="2" fill="#222"/><path d="M33 42q4 3 8 0" stroke="#b0705a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 24c0-16 14-22 24-19 10 3 18 10 18 22z" fill="#d62828"/><rect x="13" y="22" width="48" height="9" rx="4.5" fill="#fff"/><circle cx="58" cy="9" r="5" fill="#fff"/></svg>';
+    home.appendChild(sc);
+    var JK=['Ho ho ho! Punch your Day Start today 🎁','Every visit logged is a gift to the team 🎄','Tip: tap Return to SR before End Day ✅','Meet an architect today, wrap up a lead by New Year 🎅','Ho ho ho! Check your follow-ups for today 📅','Keep GPS ON so your visit counts 📍'];
+    var bt=null;window.say=function(t){var b=$('santaBub');if(!b)return;b.textContent=t;b.classList.add('show');clearTimeout(bt);bt=setTimeout(function(){b.classList.remove('show')},3600)};
+    $('santa').addEventListener('click',function(){say(JK[Math.floor(Math.random()*JK.length)])});
+    var sl=document.createElement('div');sl.id='sleigh';sl.className='noprint';sl.innerHTML='🦌🦌🛷🎁';document.body.appendChild(sl);
+    setInterval(function(){if(!document.body.classList.contains('xmas')||document.hidden)return;sl.classList.remove('go');void sl.offsetWidth;sl.classList.add('go')},28000);
+    setTimeout(function(){sl.classList.add('go')},4500);
+  }
+  function glance(){var tc=$('todayCard');if(!tc)return;
+    try{if(typeof PR==='undefined'||!PR.identity){tc.classList.remove('show');return}
+      var td=todayStr(),mine=(PR.visits||[]).filter(function(v){return v.exec===PR.identity.name&&v.date===td});
+      var ds=mine.some(function(v){return v.type==='Day Start'});
+      var n=mine.filter(function(v){return ['Day Start','Return to SR','Day End'].indexOf(v.type)<0}).length;
+      tc.innerHTML='<span class="dot'+(ds?'':' off')+'"></span><span>Today · <b>'+n+'</b> visit'+(n===1?'':'s')+'</span><span style="color:var(--sub)">'+(ds?'Day started ✓':'Day not started')+'</span>';tc.classList.add('show')}catch(e){tc.classList.remove('show')}}
+  glance();setInterval(glance,4000);document.addEventListener('visibilitychange',glance);
+  /* snow */
+  var cv=null,raf=0,fl=[];
+  function startSnow(){if(cv||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    cv=document.createElement('canvas');cv.id='snowCv';cv.className='noprint';document.body.appendChild(cv);
+    var x=cv.getContext('2d'),W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+    fl=[];for(var i=0;i<(innerWidth<700?45:80);i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.8+.4,d:Math.random()*Math.PI*2});
+    (function f(){if(!cv)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+      fl.forEach(function(p){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-4;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});
+      raf=document.hidden?setTimeout(f,500):requestAnimationFrame(f)})()}
+  function stopSnow(){if(cv){cv.remove();cv=null;cancelAnimationFrame(raf)}}
+  document.body.classList.toggle('xmas',on);if(on)startSnow();
 })();
 </script>
 
