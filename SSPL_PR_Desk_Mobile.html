@@ -4256,5 +4256,31 @@ body:not(.xmas) #santaFab{display:none!important}
 })();
 </script>
 
+<script id="addopt-js">
+/* "+ Add new..." on Visit type, Purpose and Outcome. New options are remembered on this device. */
+(function(){
+  var IDS=['v_type','v_purpose','v_outcome'],ADD='__add__';
+  function lsG(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+  function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function fix(id){
+    var s=document.getElementById(id);if(!s)return;
+    var have={};[].forEach.call(s.options,function(o){have[o.value]=1});
+    var old=s.querySelector('option[value="'+ADD+'"]');if(old)old.remove();
+    lsG('sspl_opt_'+id).forEach(function(t){if(!have[t]){var o=document.createElement('option');o.value=o.textContent=t;s.appendChild(o);have[t]=1}});
+    var a=document.createElement('option');a.value=ADD;a.textContent='➕ Add new…';s.appendChild(a);
+    if(!s.__ao){s.__ao=1;s.addEventListener('change',function(){
+      if(s.value!==ADD)return;
+      var label=(s.parentNode.querySelector('label')||{textContent:'option'}).textContent.replace('*','').trim().toLowerCase();
+      var t=(prompt('Type the new '+label+':')||'').trim();
+      if(!t){s.selectedIndex=0;return}
+      var L=lsG('sspl_opt_'+id);if(L.indexOf(t)<0){L.push(t);lsS('sspl_opt_'+id,L)}
+      fix(id);s.value=t;
+    })}
+  }
+  function all(){IDS.forEach(function(id){var s=document.getElementById(id);if(s&&!s.querySelector('option[value="'+ADD+'"]'))fix(id)})}
+  setInterval(all,800);setTimeout(all,300);
+})();
+</script>
+
 </body>
 </html>
