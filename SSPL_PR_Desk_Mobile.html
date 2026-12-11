@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script id="pwa-early">window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dp=e;document.dispatchEvent(new Event("dp-ready"))});window.addEventListener("appinstalled",function(){window.__dp=null;document.dispatchEvent(new Event("dp-ready"))});</script>
 <script id="auto-view">(function(){try{var q=location.search;if(/[?&]view=(mobile|desktop)/.test(q))return;var fine=matchMedia("(pointer:fine)").matches,w=Math.max(screen.width||0,innerWidth||0),iw=innerWidth;if(fine&&iw>=900){var u=location.href.replace(/SSPL_PR_Desk_(Mobile|Desktop)\.html/,"SSPL_PR_Desk_Desktop.html");if(u!==location.href)location.replace(u)}}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3981,7 +3982,16 @@ body.is-admin .sb-login{display:none}
     mark(k,t);
   }
   sb.addEventListener('click',function(e){var b=e.target.closest('.sb-it');if(!b||b.id==='sbInst')return;go(b.dataset.k,b.dataset.t);close()});
-  $('sbInst').onclick=function(){var p=$('pwaBtn');if(p)p.click();close()};
+  var SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  function updInst(){var b=$('sbInst');if(!b)return;if(SA){b.style.display='none';return}b.innerHTML='<span class="i">&#11015;</span>'+(window.__dp?'Install App (1 tap)':'Install App')}
+  document.addEventListener('dp-ready',updInst);updInst();
+  $('sbInst').onclick=function(){var d=window.__dp;close();
+    if(d){d.prompt();d.userChoice.finally(function(){window.__dp=null;updInst()});return}
+    var ua=navigator.userAgent,br=(navigator.brave?'Brave':/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'your browser');
+    var ios=/iphone|ipad|ipod/i.test(ua),t=$('pwaTxt');
+    if(t)t.innerHTML=ios?'Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.':
+      '<b>'+br+'</b> did not offer the one-tap install right now. This usually means the app is <b>already installed</b> (open it from your Start menu / home screen) or the browser needs a refresh. Otherwise click the <b>install icon</b> at the right end of the address bar'+(br==='Brave'?', or open the menu &#8942; &rarr; <b>Cast, save and share</b> &rarr; <b>Install page as app</b>':' or the menu &#8942; &rarr; <b>Install app</b>')+'.';
+    var h=$('pwaHelp');if(h)h.style.display='flex'};
   new MutationObserver(function(){if(app.getAttribute('data-view')==='home')mark('home','')}).observe(app,{attributes:true,attributeFilter:['data-view']});
   new MutationObserver(function(){if(!document.body.classList.contains('is-admin'))mark('home','')}).observe(document.body,{attributes:true,attributeFilter:['class']});
   mark('home','');
