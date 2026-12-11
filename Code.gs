@@ -60,7 +60,7 @@ function same_(a, b) { a = String(a); b = String(b); if (a.length !== b.length) 
 
 function addUser() {
   var name = "", password = "", role = "pr";   // <- type the person's name, a strong password (8+ chars) and role: "pr" (Vanessa, Basu, Sweety), "marketing" (Deepak Mundra) or "admin" (Ankit). Run once, then clear name and password
-  if (!name || String(password).length < 8) throw new Error("Type a name and a password of at least 8 characters first.");
+  if (!name || !/^\d{4}$/.test(String(password))) throw new Error("Type a name and a 4-digit code first.");
   var u = users_(), salt = Utilities.getUuid();
   if (["pr", "marketing", "admin"].indexOf(role) < 0) throw new Error('Role must be "pr", "marketing" or "admin".');
   u[name.toLowerCase().trim()] = { name: name.trim(), role: role, salt: salt, hash: hash_(salt, password) };
