@@ -39,7 +39,7 @@
     if(shown)return;shown=true;
     var go=function(){
       var d=document.createElement('div');
-      d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(11,37,69,.97);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Manrope,system-ui,sans-serif';
+      d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0B2545;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Manrope,system-ui,sans-serif';
       var f='width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:8px';
       d.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px 22px;max-width:340px;width:100%;text-align:center"><div style="font-size:34px">&#128274;</div><h3 style="margin:8px 0 4px;color:#0B2545">Sign in</h3><p style="margin:0 0 14px;color:#5a6577;font-size:13.5px">Use the name and password given to you.</p><input id="prU" autocomplete="username" placeholder="Name" style="'+f+'"><input id="prP" type="password" autocomplete="current-password" placeholder="Password" style="'+f+'"><div id="prAccM" style="color:#c0392b;font-size:12.5px;min-height:18px;margin-top:2px"></div><button id="prAccB" style="margin-top:6px;width:100%;padding:12px;border:0;border-radius:12px;background:#0B2545;color:#fff;font-weight:700;font-size:15px">Sign in</button></div>';
       document.body.appendChild(d);
@@ -57,7 +57,9 @@
     };
     if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
   }
-  window.__prForgetAccess=function(){try{localStorage.removeItem(KN)}catch(e){}location.reload()};
+  window.__prForgetAccess=function(){try{localStorage.removeItem(KN);localStorage.removeItem('sspl_pr_user')}catch(e){}location.reload()};
+  if(!KEY)ask(); /* login gate: app never shows without a signed-in session */
+  document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#whoChip');if(c&&confirm('Sign out?'))window.__prForgetAccess()});
 })();
 </script>
 
