@@ -3991,7 +3991,7 @@ body.is-admin .sb-login{display:none}
     if(k==='admin'&&!t){mark('home','');return}
     mark(k,t);
   }
-  sb.addEventListener('click',function(e){var b=e.target.closest('.sb-it');if(!b||b.id==='sbInst')return;go(b.dataset.k,b.dataset.t);close()});
+  sb.addEventListener('click',function(e){var b=e.target.closest('.sb-it');if(!b||b.id==='sbInst'||b.id==='sbOut')return;go(b.dataset.k,b.dataset.t);close()});
   var SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   function updInst(){var b=$('sbInst');if(!b)return;if(SA){b.style.display='none';return}b.innerHTML='<span class="i">&#11015;</span>'+(window.__dp?'Install App (1 tap)':'Install App')}
   document.addEventListener('dp-ready',updInst);updInst();
@@ -4287,6 +4287,19 @@ body:not(.xmas) #santaFab{display:none!important}
   }
   function all(){IDS.forEach(function(id){var s=document.getElementById(id);if(s&&!s.querySelector('option[value="'+ADD+'"]'))fix(id)})}
   setInterval(all,800);setTimeout(all,300);
+})();
+</script>
+
+<script id="signout-js">
+(function(){
+  function add(){
+    var f=document.querySelector('#sb .sb-foot');if(!f||document.getElementById('sbOut'))return;
+    var b=document.createElement('button');b.className='sb-it';b.id='sbOut';b.innerHTML='<span class="i">&#128682;</span>Sign out';
+    b.style.cssText='background:rgba(255,255,255,.06)';
+    b.onclick=function(e){e.stopPropagation();if(confirm('Sign out of PR Desk?')&&window.__prForgetAccess)window.__prForgetAccess()};
+    f.insertBefore(b,f.firstChild);
+  }
+  setInterval(add,700);add();
 })();
 </script>
 
