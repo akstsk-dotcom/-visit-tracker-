@@ -4023,7 +4023,8 @@ body.role-pr .sb-login,body.role-marketing .sb-login,body.role-admin .sb-login{d
 body.role-pr #switchUserBtn,body.role-marketing #switchUserBtn,body.role-admin #switchUserBtn{display:none!important}
 body.role-marketing #newPartyRow{display:none!important}
 #whoChip{display:none;position:fixed;top:8px;right:56px;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:700 11.5px Manrope,system-ui,sans-serif;color:var(--ink);box-shadow:0 3px 10px -4px rgba(11,37,69,.25)}
-#whoChip.show{display:block}
+#whoChip.show{display:block;cursor:pointer}
+#whoChip::after{content:'  \23FB Sign out';color:#c0392b;font-weight:800}
 @media(max-width:700px){#whoChip{top:auto;bottom:8px;left:8px;right:auto}}
 #dayRep{position:fixed;inset:0;z-index:5000;background:rgba(5,12,25,.6);display:none;align-items:flex-end;justify-content:center}
 #dayRep.show{display:flex}
@@ -4293,11 +4294,11 @@ body:not(.xmas) #santaFab{display:none!important}
 <script id="signout-js">
 (function(){
   function add(){
-    var f=document.querySelector('#sb .sb-foot');if(!f||document.getElementById('sbOut'))return;
+    var f=document.querySelector('#sb .sb-sp');if(!f||document.getElementById('sbOut'))return;
     var b=document.createElement('button');b.className='sb-it';b.id='sbOut';b.innerHTML='<span class="i">&#128682;</span>Sign out';
-    b.style.cssText='background:rgba(255,255,255,.06)';
+    b.style.cssText='background:rgba(255,255,255,.08);margin-top:10px;color:#ffb4a8';
     b.onclick=function(e){e.stopPropagation();if(confirm('Sign out of PR Desk?')&&window.__prForgetAccess)window.__prForgetAccess()};
-    f.insertBefore(b,f.firstChild);
+    f.parentNode.insertBefore(b,f);
   }
   setInterval(add,700);add();
 })();
