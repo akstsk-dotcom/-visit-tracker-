@@ -3920,5 +3920,87 @@ body:not(.xmas) #snowCv,body:not(.xmas) #xLights,body:not(.xmas) #santaWrap,body
 })();
 </script>
 
+<style id="sb-css">
+#pwaBtn{display:none!important}
+:root{--sbw:248px}
+#sb{position:fixed;top:0;left:0;bottom:0;width:var(--sbw);z-index:200;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#e8edf6;box-shadow:8px 0 30px -12px rgba(0,0,0,.45);transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+#sb.open{transform:none}
+#sbScrim{position:fixed;inset:0;background:rgba(5,12,25,.55);z-index:190;opacity:0;pointer-events:none;transition:.25s}
+#sbScrim.show{opacity:1;pointer-events:auto}
+.sb-brand{padding:18px 16px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-brand .lg{background:#fff;border-radius:12px;padding:8px 12px;display:inline-block}
+.sb-brand img{height:26px;display:block}
+.sb-brand b{display:block;margin-top:10px;font-family:'Fraunces',serif;font-size:19px;letter-spacing:5px;padding-left:5px}
+.sb-brand small{display:block;margin-top:3px;font-size:10.5px;letter-spacing:1px;color:#aebbd0}
+.sb-sec{padding:14px 18px 6px;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--gold2)}
+.sb-it{display:flex;align-items:center;gap:12px;width:calc(100% - 20px);margin:2px 10px;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#e8edf6;font:600 14px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.sb-it span.i{font-size:17px;width:22px;text-align:center}
+.sb-it:hover{background:rgba(255,255,255,.09)}
+.sb-it.on{background:rgba(255,255,255,.16);box-shadow:inset 3px 0 0 var(--gold)}
+.sb-adm{display:none}
+body.is-admin .sb-adm{display:flex}
+body.is-admin .sb-login{display:none}
+.sb-sp{flex:1}
+.sb-foot{padding:10px 0 14px;border-top:1px solid rgba(255,255,255,.1)}
+.sb-inst{background:var(--gold)!important;color:#0B2545!important;font-weight:800!important;justify-content:center;width:calc(100% - 28px);margin:8px 14px}
+.sb-cr{text-align:center;font-size:10.5px;color:#8fa0ba;padding-top:4px}
+#sbBurger{border:1px solid var(--line);background:var(--card);border-radius:12px;width:38px;height:34px;font-size:18px;color:var(--navy);box-shadow:0 3px 10px -4px rgba(11,37,69,.25);cursor:pointer}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
+.qa button{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 8px;font:700 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:0 8px 20px -12px rgba(11,37,69,.3);transition:transform .15s}
+.qa button:hover{transform:translateY(-2px)}
+.qa button i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}
+.app[data-view=home] .ios-home .ios-row,.app[data-view=home] .ios-home .ios-glass{display:none}
+@media(min-width:900px){
+  #sbBurger,#sbScrim{display:none}
+  #sb{transform:none}
+  body.has-sb .app{margin-left:calc(var(--sbw) + max(0px,(100vw - var(--sbw) - 1100px)/2))!important;margin-right:auto!important;max-width:1100px!important}
+  body.has-sb .top-bar{padding-left:16px}
+}
+@media(max-width:899px){.qa{grid-template-columns:repeat(3,1fr)}}
+@media print{#sb,#sbScrim,#sbBurger{display:none!important}body.has-sb .app{margin:0!important}}
+</style>
+<script id="sb-js">
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var app=document.querySelector('.app');if(!app)return;
+  var logo=document.querySelector('#logoLeft img');
+  var sb=document.createElement('nav');sb.id='sb';sb.setAttribute('aria-label','Menu');
+  function it(k,t,i,l,c){return '<button class="sb-it '+(c||'')+'" data-k="'+k+'" data-t="'+(t||'')+'"><span class="i">'+i+'</span>'+l+'</button>'}
+  sb.innerHTML='<div class="sb-brand"><div class="lg">'+(logo?'<img src="'+logo.src+'" alt="Sani Steels">':'')+'</div><b>PR DESK</b><small>SCHEMES &middot; DAILY VISITS</small></div>'
+   +'<div class="sb-sec">MENU</div>'+it('home','','&#127968;','Home')
+   +'<div class="sb-sec">PR VISITS</div>'+it('visit','','&#128205;','Check-In')
+   +'<div class="sb-sec">REWARDS SCHEME</div>'+it('scheme','specifier','&#128100;','Specifier')+it('scheme','bulk','&#128203;','Bulk Upload')+it('scheme','bill','&#129534;','Log Bill')
+   +'<div class="sb-sec sb-adm">ADMIN</div>'+it('admin','team','&#128101;','Team Dashboard','sb-adm')+it('admin','vreport','&#128202;','Visit Reports','sb-adm')+it('admin','report','&#128200;','Scheme Reports','sb-adm')+it('admin','lock','&#128274;','Lock Admin','sb-adm')
+   +'<div class="sb-sp"></div><div class="sb-foot">'+it('admin','','&#128274;','Admin Login','sb-login')+'<button class="sb-it sb-inst" id="sbInst"><span class="i">&#11015;</span>Install App</button><div class="sb-cr">App designed by Ankit</div></div>';
+  document.body.appendChild(sb);
+  var sc=document.createElement('div');sc.id='sbScrim';document.body.appendChild(sc);
+  document.body.classList.add('has-sb');
+  var tb=document.querySelector('.top-bar');
+  if(tb){var bg=document.createElement('button');bg.id='sbBurger';bg.className='noprint';bg.innerHTML='&#9776;';bg.setAttribute('aria-label','Menu');tb.insertBefore(bg,tb.firstChild);bg.onclick=function(){sb.classList.add('open');sc.classList.add('show')}}
+  function close(){sb.classList.remove('open');sc.classList.remove('show')}
+  sc.onclick=close;
+  function mark(k,t){sb.querySelectorAll('.sb-it[data-k]').forEach(function(b){b.classList.toggle('on',b.dataset.k===k&&b.dataset.t===(t||''))})}
+  function go(k,t){
+    if(k==='home'){var bk=$('iosBack');if(app.getAttribute('data-view')!=='home'){history.pushState({v:'home'},'');}
+      app.setAttribute('data-view','home');window.scrollTo(0,0);mark('home','');return}
+    var h=$('iosHome'),b=h&&h.querySelector('[data-go="'+k+'"]');if(!b)return;b.click();
+    if(t&&k!=='visit')setTimeout(function(){var x=document.querySelector('#iosMenu [data-tab="'+t+'"]');x&&x.click()},40);
+    if(k==='admin'&&!t){mark('home','');return}
+    mark(k,t);
+  }
+  sb.addEventListener('click',function(e){var b=e.target.closest('.sb-it');if(!b||b.id==='sbInst')return;go(b.dataset.k,b.dataset.t);close()});
+  $('sbInst').onclick=function(){var p=$('pwaBtn');if(p)p.click();close()};
+  new MutationObserver(function(){if(app.getAttribute('data-view')==='home')mark('home','')}).observe(app,{attributes:true,attributeFilter:['data-view']});
+  new MutationObserver(function(){if(!document.body.classList.contains('is-admin'))mark('home','')}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  mark('home','');
+  /* home quick actions replace the old icon grid */
+  var home=$('iosHome');
+  if(home){var q=document.createElement('div');q.className='qa';
+    q.innerHTML='<button data-k="visit"><i>&#128205;</i>Check-In</button><button data-k="scheme" data-t="bill"><i>&#129534;</i>Log Bill</button><button data-k="scheme" data-t="specifier"><i>&#128100;</i>Add Specifier</button>';
+    var g=home.querySelector('.ios-greet');g?g.insertAdjacentElement('afterend',q):home.insertBefore(q,home.firstChild);
+    q.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.k,b.dataset.t)})}
+})();
+</script>
+
 </body>
 </html>
