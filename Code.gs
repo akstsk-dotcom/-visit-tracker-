@@ -59,10 +59,11 @@ function sign_(msg) { return hex_(Utilities.computeHmacSha256Signature(msg, secr
 function same_(a, b) { a = String(a); b = String(b); if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 
 function addUser() {
-  var name = "", password = "";   // <- type a person's name and a strong password (8+ chars), Run once, then clear both
+  var name = "", password = "", role = "pr";   // <- type the person's name, a strong password (8+ chars) and role: "pr" (Vanessa, Basu, Sweety), "marketing" (Deepak Mundra) or "admin" (Ankit). Run once, then clear name and password
   if (!name || String(password).length < 8) throw new Error("Type a name and a password of at least 8 characters first.");
   var u = users_(), salt = Utilities.getUuid();
-  u[name.toLowerCase().trim()] = { name: name.trim(), salt: salt, hash: hash_(salt, password) };
+  if (["pr", "marketing", "admin"].indexOf(role) < 0) throw new Error('Role must be "pr", "marketing" or "admin".');
+  u[name.toLowerCase().trim()] = { name: name.trim(), role: role, salt: salt, hash: hash_(salt, password) };
   props_().setProperty("USERS", JSON.stringify(u));
 }
 function removeUser() {
@@ -70,7 +71,13 @@ function removeUser() {
   var u = users_(); delete u[String(name).toLowerCase().trim()];
   props_().setProperty("USERS", JSON.stringify(u));
 }
-function listUsers() { Logger.log(Object.keys(users_()).join(", ") || "(no users)"); }
+function listUsers() { var u = users_(); Logger.log(Object.keys(u).map(function (k) { return u[k].name + " (" + (u[k].role || "pr") + ")"; }).join(", ") || "(no users)"); }
+/* Who is calling? Returns { name, role } for a valid session token, else null. Users created before roles existed count as "pr". */
+function userOf_(key) {
+  if (!authorized_(key)) return null;
+  var p = String(key).split("."), id = Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString(), u = users_()[id];
+  return u ? { name: u.name, role: u.role || "pr" } : null;
+}
 
 function login_(data) {
   var id = String(data.user || "").toLowerCase().trim(), cache = CacheService.getScriptCache(), fk = "fail_" + id;
@@ -82,7 +89,7 @@ function login_(data) {
   }
   cache.remove(fk);
   var exp = Date.now() + SESSION_DAYS * 86400000, body = Utilities.base64EncodeWebSafe(id) + "." + exp;
-  return jsonOut_({ ok: true, name: u.name, token: body + "." + sign_(body) });
+  return jsonOut_({ ok: true, name: u.name, role: u.role || "pr", token: body + "." + sign_(body) });
 }
 function authorized_(key) {
   var p = String(key || "").split(".");
@@ -98,9 +105,10 @@ function doGet(e) {
   try {
     if (!authorized_(e && e.parameter && e.parameter.key))
       return jsonOut_({ ok: false, error: "unauthorized", auth: "required", specifiers: [], brands: [], visits: [] });
-    var action = (e && e.parameter && e.parameter.action) || "";
-    if (action === "visits") return getVisits_(e);
-    if (action === "report") return jsonOut_(buildReport_());
+    var me = userOf_(e.parameter.key), action = (e && e.parameter && e.parameter.action) || "";
+    if (action === "me") return jsonOut_({ ok: true, name: me.name, role: me.role });
+    if (action === "visits") return getVisits_(e, me);   // admin sees everyone; everyone else sees only their own visits
+    if (action === "report") { if (me.role !== "admin") return jsonOut_({ ok: false, error: "Admin only." }); return jsonOut_(buildReport_()); }
     return jsonOut_({ specifiers: listSpecifiers_(), brands: listBrands_() });
   } catch (err) {
     return jsonOut_({ error: String(err), specifiers: [], brands: [] });
@@ -111,8 +119,11 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     if (data.type === "login") return login_(data);
-    if (!authorized_(data.key)) return jsonOut_({ ok: false, error: "unauthorized" });
+    var me = userOf_(data.key);
+    if (!me) return jsonOut_({ ok: false, error: "unauthorized" });
     delete data.key;
+    if (me.role === "marketing" && data.type !== "visit") return jsonOut_({ ok: false, error: "Not allowed for the marketing login." });
+    if (data.type === "visit" && me.role !== "admin") data.exec = me.name;   // a visit is always saved under the logged-in person
     switch (data.type) {
       case "specifier":        return addSpecifier_(data);
       case "specifier_update": return updateSpecifier_(data);
@@ -711,7 +722,7 @@ function savePhoto_(dataUri, id, exec, party) {
   return "https://drive.google.com/uc?id=" + file.getId();
 }
 
-function getVisits_(e) {
+function getVisits_(e, me) {
   var sh = visitSheet_(), hr = visitHR_(sh);
   if (sh.getLastRow() <= hr) return jsonOut_({ visits: [] });
 
@@ -726,6 +737,7 @@ function getVisits_(e) {
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (!r[0]) continue;
+    if (me && me.role !== "admin" && String(r[4]).toLowerCase().trim() !== me.name.toLowerCase().trim()) continue;
     var date = fmtDate_(r[1]);
     if (from && date < from) continue;
     if (to && date > to) continue;
