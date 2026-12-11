@@ -41,7 +41,7 @@
       var d=document.createElement('div');
       d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0B2545;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Manrope,system-ui,sans-serif';
       var f='width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:8px';
-      d.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px 22px;max-width:340px;width:100%;text-align:center"><div style="font-size:34px">&#128274;</div><h3 style="margin:8px 0 4px;color:#0B2545">Sign in</h3><p style="margin:0 0 14px;color:#5a6577;font-size:13.5px">Use your name and 4-digit code.</p><input id="prU" autocomplete="username" placeholder="Name" style="'+f+'"><input id="prP" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="4-digit code" style="'+f+'"><div id="prAccM" style="color:#c0392b;font-size:12.5px;min-height:18px;margin-top:2px"></div><button id="prAccB" style="margin-top:6px;width:100%;padding:12px;border:0;border-radius:12px;background:#0B2545;color:#fff;font-weight:700;font-size:15px">Sign in</button></div>';
+      d.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px 22px;max-width:340px;width:100%;text-align:center"><div style="font-size:34px">&#128274;</div><h3 style="margin:8px 0 4px;color:#0B2545">Sign in</h3><p style="margin:0 0 14px;color:#5a6577;font-size:13.5px">Use your name and 4-digit code.</p><input id="prU" autocomplete="username" placeholder="Name" style="'+f+'"><div style="position:relative"><input id="prP" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="4-digit code" style="'+f+';padding-right:46px"><button type="button" id="prEye" aria-label="Show code" style="position:absolute;right:6px;top:0;height:46px;width:40px;border:0;background:none;font-size:20px;cursor:pointer">&#128065;</button><div id="prAccM" style="color:#c0392b;font-size:12.5px;min-height:18px;margin-top:2px"></div><button id="prAccB" style="margin-top:6px;width:100%;padding:12px;border:0;border-radius:12px;background:#0B2545;color:#fff;font-weight:700;font-size:15px">Sign in</button></div>';
       document.body.appendChild(d);
       var U=d.querySelector('#prU'),P=d.querySelector('#prP'),M=d.querySelector('#prAccM'),B=d.querySelector('#prAccB');
       function sub(){
@@ -53,7 +53,7 @@
             else{M.textContent=(j&&j.error)||'Sign-in failed.';B.disabled=false}})
           .catch(function(){M.textContent='Could not reach the server.';B.disabled=false});
       }
-      B.onclick=sub;P.addEventListener('keydown',function(e){if(e.key==='Enter')sub()});setTimeout(function(){U.focus()},100);
+      var E=d.querySelector('#prEye');E.onclick=function(){var t=P.type==='password';P.type=t?'text':'password';E.style.opacity=t?'1':'.55'};B.onclick=sub;P.addEventListener('keydown',function(e){if(e.key==='Enter')sub()});setTimeout(function(){U.focus()},100);
     };
     if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
   }
